@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fayah Fragrances — Ignite Your Essence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --black: #0A0A0F;
+  --smoke: #1E1E2A;
+  --gold: #C9A84C;
+  --gold-light: #E8C96B;
+  --cream: #F5EDD6;
+  --ember: #8B1A1A;
+  --ember-bright: #CC2200;
+  --text-primary: #F0E8D8;
+  --text-muted: #8A8090;
+  --border: rgba(201, 168, 76, 0.2);
+  --card-bg: rgba(30, 30, 42, 0.85);
+  --font-display: 'Cormorant Garant', Georgia, serif;
+  --font-body: 'Inter', sans-serif;
+  --radius: 12px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img, svg { max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; line-height: 1.1; }
+em { font-style: italic; color: var(--gold); }
+
+.section-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.section-sub {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-top: 0.75rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 14px 36px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ember-bright);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+
+.btn-primary:hover::before { transform: scaleX(1); transform-origin: left; }
+.btn-primary:hover { color: #fff; }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-primary.full-width { width: 100%; text-align: center; }
+
+.btn-ghost {
+  display: inline-block;
+  padding: 13px 36px;
+  background: transparent;
+  color: var(--cream);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(245, 237, 214, 0.3);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  transition: var(--transition);
+}
+
+.navbar.scrolled {
+  background: rgba(10, 10, 15, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 14px 60px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-flame { font-size: 1.4rem; }
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.logo-sub {
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  align-self: flex-end;
+  padding-bottom: 3px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 36px;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.25s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.nav-cart:hover { transform: scale(1.1); }
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--ember-bright);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--gold);
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 100%, rgba(139,26,26,0.4) 0%, rgba(10,10,15,1) 60%);
+}
+
+#emberCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 24px;
+  animation: heroFadeIn 1.2s ease forwards;
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  opacity: 0.8;
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 300;
+  line-height: 1.0;
+  margin-bottom: 28px;
+  color: var(--cream);
+  text-shadow: 0 0 80px rgba(201,168,76,0.3);
+}
+
+.hero-title em {
+  display: block;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 44px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  z-index: 2;
+  animation: scrollPulse 2s infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
+}
+
+.marquee-strip {
+  background: var(--gold);
+  color: var(--black);
+  padding: 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-inner {
+  display: inline-block;
+  animation: marquee 25s linear infinite;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.marquee-inner span { margin: 0 20px; }
+.marquee-inner .dot { color: var(--ember); }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.about-strip {
+  padding: 120px 60px;
+  background: var(--smoke);
+}
+
+.about-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  margin-bottom: 24px;
+  color: var(--cream);
+}
+
+.about-text p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.stat-row {
+  display: flex;
+  gap: 40px;
+}
+
+.stat {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.stat.visible { opacity: 1; transform: translateY(0); }
+
+.stat span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.stat label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.about-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.8s ease;
+}
+
+.about-visual.visible { opacity: 1; transform: translateX(0); }
+
+.bottle-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottle-glow {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: bottleGlow 3s ease-in-out infinite;
+}
+
+@keyframes bottleGlow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.bottle-svg {
+  width: 180px;
+  animation: bottleFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 20px 60px rgba(201,168,76,0.3));
+}
+
+@keyframes bottleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.collection {
+  padding: 120px 60px;
+  background: var(--black);
+}
+
+.collection-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.collection-header h2 {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  color: var(--cream);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 24px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 40px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.product-card.visible { opacity: 1; transform: translateY(0); }
+
+.product-card:hover {
+  box-shadow: 0 20px 60px rgba(201,168,76,0.15);
+  transform: translateY(-6px) !important;
+  border-color: rgba(201,168,76,0.4);
+}
+
+.product-visual {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-bottle-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-bottle-wrap { transform: scale(1.08); }
+
+.mini-bottle {
+  width: 90px;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+  animation: miniFloat 3s ease-in-out infinite;
+}
+
+.product-card:nth-child(even) .mini-bottle { animation-delay: -1.5s; }
+
+@keyframes miniFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.product-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 12px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 20px;
+}
+
+.product-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,15,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-overlay { opacity: 1; }
+
+.product-notes-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--cream);
+}
+
+.product-notes-preview span::before {
+  content: attr(data-label);
+  color: var(--gold);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.product-info { padding: 20px; }
+
+.product-category {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.product-tagline {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.product-size {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.product-price {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.product-original {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  margin-left: 4px;
+}
+
+.add-to-cart-btn {
+  padding: 9px 18px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  font-family: var(--font-body);
+}
+
+.add-to-cart-btn:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.order-section {
+  padding: 120px 60px;
+  background: var(--smoke);
+}
+
+.order-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.order-left h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 16px;
+  color: var(--cream);
+}
+
+.order-left p {
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.payment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.pay-badge {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pay-badge.easypaisa { background: rgba(0,169,80,0.15); border: 1px solid rgba(0,169,80,0.3); color: #00a950; }
+.pay-badge.jazzcash { background: rgba(120,40,200,0.15); border: 1px solid rgba(120,40,200,0.3); color: #a060ff; }
+.pay-badge.bank { background: rgba(201,168,76,0.15); border: 1px solid var(--border); color: var(--gold); }
+.pay-badge.cod { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: var(--text-primary); }
+
+.bank-details {
+  background: rgba(201,168,76,0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  font-size: 0.85rem;
+  line-height: 2;
+}
+
+.bank-title {
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bank-details p { color: var(--text-muted); }
+.bank-details strong { color: var(--text-primary); }
+
+.order-form-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px;
+}
+
+.order-form h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--cream);
+  margin-bottom: 28px;
+  font-weight: 400;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color 0.25s;
+  outline: none;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.05);
+}
+
+.form-group select option { background: var(--smoke); }
+
+.payment-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pay-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.pay-opt:has(input:checked) {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.1);
+  color: var(--gold);
+}
+
+.pay-opt input { accent-color: var(--gold); }
+
+.order-cart-preview {
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed rgba(255,255,255,0.1);
+  border-radius: 4px;
+  padding: 16px;
+  min-height: 60px;
+}
+
+.empty-cart-msg { font-size: 0.85rem; color: var(--text-muted); }
+.empty-cart-msg a { color: var(--gold); }
+
+.order-item-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: var(--text-muted);
+}
+
+.order-total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.order-total-amount {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.testimonials {
+  padding: 100px 60px;
+  background: var(--black);
+}
+
+.testimonials-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.testimonials-header h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--cream);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  transition: var(--transition);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.testimonial-card.visible { opacity: 1; transform: translateY(0); }
+.testimonial-card:hover { border-color: rgba(201,168,76,0.4); }
+
+.stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+
+.testimonial-card p {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.reviewer {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.contact-section {
+  padding: 100px 60px;
+  background: var(--smoke);
+}
+
+.contact-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-inner h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+
+.contact-inner p {
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  padding: 8px 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.social-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  padding: 14px 18px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.25s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: var(--gold); }
+
+.footer {
+  background: #060608;
+  border-top: 1px solid var(--border);
+  padding: 60px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand .logo-text {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--gold);
+}
+
+.footer-brand p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.footer-links a {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--cream); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.cart-modal {
+  background: var(--smoke);
+  border-left: 1px solid var(--border);
+  width: 420px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+.modal-overlay.open .cart-modal { transform: translateX(0); }
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-header h3 { font-family: var(--font-display); font-size: 1.4rem; }
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover { color: var(--cream); }
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.empty-msg { color: var(--text-muted); font-size: 0.9rem; }
+
+.cart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.cart-item-info strong { font-size: 0.95rem; color: var(--cream); display: block; }
+.cart-item-info span { font-size: 0.8rem; color: var(--text-muted); }
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.qty-btn {
+  width: 28px; height: 28px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--cream);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.qty-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+
+.remove-btn:hover { color: #ff4444; }
+
+.item-subtotal { font-family: var(--font-display); font-size: 1.1rem; color: var(--gold); }
+
+.cart-footer { padding: 20px 24px; border-top: 1px solid var(--border); }
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.cart-total strong { font-family: var(--font-display); font-size: 1.5rem; color: var(--gold); }
+
+.success-modal {
+  background: var(--smoke);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 60px 40px;
+  text-align: center;
+  max-width: 440px;
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.open .success-modal { transform: scale(1); }
+
+.success-icon { font-size: 4rem; margin-bottom: 20px; animation: pulse 1s ease; }
+
+@keyframes pulse {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.success-modal h2 { font-size: 2rem; color: var(--cream); margin-bottom: 12px; }
+.success-modal p { color: var(--text-muted); margin-bottom: 28px; font-size: 0.95rem; }
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--smoke);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 14px 24px;
+  color: var(--cream);
+  font-size: 0.85rem;
+  z-index: 9999;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.35s ease;
+  max-width: 320px;
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.error { border-color: #ff4444; }
+
+.about-text {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.7s ease;
+}
+
+.about-text.visible { opacity: 1; transform: translateX(0); }
+
+@media (max-width: 1024px) {
+  .about-inner, .order-container, .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .navbar { padding: 16px 24px; }
+  .navbar.scrolled { padding: 12px 24px; }
+  .about-strip, .collection, .order-section, .testimonials, .contact-section, .footer { padding: 80px 24px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(10,10,15,0.97); padding: 20px; gap: 16px; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: block; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .about-strip, .collection, .order-section, .testimonials, .contact-section, .footer { padding: 60px 20px; }
+  .cart-modal { width: 100vw; }
+  .stat-row { gap: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-flame">🔥</span>
+      <span class="logo-text">Fayah</span>
+      <span class="logo-sub">FRAGRANCES</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cart" onclick="openCart()">
+      <span>🛒</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+  <section class="hero" id="home">
+    <canvas id="emberCanvas"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Est. 2024 — Hyderabad, Pakistan</p>
+      <h1 class="hero-title">
+        <em>Ignite</em><br />Your Essence
+      </h1>
+      <p class="hero-desc">
+        Crafted for those who leave a trail. Fayah Fragrances — where fire meets soul.
+      </p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-primary">Explore Collection</a>
+        <a href="#order" class="btn-ghost">Order Now</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span>Free Delivery on Orders Above Rs. 2000</span>
+      <span class="dot">◆</span>
+      <span>Cash on Delivery Available</span>
+      <span class="dot">◆</span>
+      <span>EasyPaisa &amp; JazzCash Accepted</span>
+      <span class="dot">◆</span>
+      <span>Authentic Luxury Fragrances</span>
+      <span class="dot">◆</span>
+      <span>Free Delivery on Orders Above Rs. 2000</span>
+      <span class="dot">◆</span>
+      <span>Cash on Delivery Available</span>
+      <span class="dot">◆</span>
+      <span>EasyPaisa &amp; JazzCash Accepted</span>
+      <span class="dot">◆</span>
+      <span>Authentic Luxury Fragrances</span>
+      <span class="dot">◆</span>
+    </div>
+  </div>
+
+  <section class="about-strip" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <p class="section-eyebrow">Our Story</p>
+        <h2>Born from <em>flame</em>,<br/>crafted for legacy.</h2>
+        <p>Fayah — meaning fire in Arabic — was born from a simple belief: that a fragrance isn't just a scent, it's a signature. Each of our perfumes is blended with rare ingredients sourced globally, then bottled with care in Pakistan for those who carry presence wherever they go.</p>
+        <div class="stat-row">
+          <div class="stat"><span>10+</span><label>Signature Scents</label></div>
+          <div class="stat"><span>100%</span><label>Long-Lasting</label></div>
+          <div class="stat"><span>PKR</span><label>Affordable Luxury</label></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="bottle-art">
+          <div class="bottle-glow"></div>
+          <svg viewBox="0 0 160 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="bottle-svg">
+            <rect x="62" y="10" width="36" height="20" rx="4" fill="#C9A84C" opacity="0.9"/>
+            <rect x="67" y="5" width="26" height="10" rx="3" fill="#C9A84C"/>
+            <rect x="70" y="0" width="20" height="8" rx="2" fill="#A8882A"/>
+            <path d="M55 30 Q50 50 45 80 L40 260 Q40 270 80 270 Q120 270 120 260 L115 80 Q110 50 105 30 Z" fill="url(#bottleGrad)" stroke="#C9A84C" stroke-width="1.5"/>
+            <path d="M55 30 Q50 50 45 80 L42 180 Q60 190 80 190 Q100 190 118 180 L115 80 Q110 50 105 30 Z" fill="url(#liquidGrad)" opacity="0.6"/>
+            <path d="M48 110 Q80 100 112 110" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+            <path d="M46 130 Q80 118 114 130" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+            <text x="80" y="200" text-anchor="middle" font-family="serif" font-size="10" fill="#C9A84C" opacity="0.8">FAYAH</text>
+            <text x="80" y="215" text-anchor="middle" font-family="serif" font-size="6" fill="#C9A84C" opacity="0.5">FRAGRANCES</text>
+            <defs>
+              <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1a1a2e"/>
+                <stop offset="40%" stop-color="#2a2a4a"/>
+                <stop offset="100%" stop-color="#0f0f1e"/>
+              </linearGradient>
+              <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#8B1A1A" stop-opacity="0.6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="collection" id="collection">
+    <div class="collection-header">
+      <p class="section-eyebrow">Our Collection</p>
+      <h2>Signature <em>Scents</em></h2>
+      <p class="section-sub">10 expressions of fire, depth, and desire.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('oud', this)">Oud</button>
+      <button class="filter-btn" onclick="filterProducts('floral', this)">Floral</button>
+      <button class="filter-btn" onclick="filterProducts('fresh', this)">Fresh</button>
+      <button class="filter-btn" onclick="filterProducts('woody', this)">Woody</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <section class="order-section" id="order">
+    <div class="order-container">
+      <div class="order-left">
+        <p class="section-eyebrow">Place Your Order</p>
+        <h2>Ready to <em>Ignite</em>?</h2>
+        <p>Fill in your details and we'll deliver Fayah directly to your door.</p>
+        <div class="payment-icons">
+          <div class="pay-badge easypaisa">📱 EasyPaisa</div>
+          <div class="pay-badge jazzcash">💜 JazzCash</div>
+          <div class="pay-badge bank">🏦 Bank Transfer</div>
+          <div class="pay-badge cod">📦 Cash on Delivery</div>
+        </div>
+        <div class="bank-details">
+          <p class="bank-title">Bank Transfer Details</p>
+          <p><strong>Bank:</strong> Meezan Bank</p>
+          <p><strong>Account Title:</strong> muhammad muddasir</p>
+          <p><strong>Account #:</strong>1602-0102285585</p>
+          <p><strong>IBAN:</strong> PK36MEZN0001234567890</p>
+        </div>
+      </div>
+
+      <div class="order-form-wrap">
+        <form class="order-form" id="orderForm" onsubmit="submitOrder(event)">
+          <h3>Order Details</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="custName" placeholder="Muhammad Ali" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="custPhone" placeholder="03XX-XXXXXXX" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="custEmail" placeholder="you@email.com" />
+          </div>
+
+          <div class="form-group">
+            <label>Delivery Address *</label>
+            <textarea id="custAddress" placeholder="House No., Street, Area, City" rows="3" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" id="custCity" placeholder="Hyderabad" required />
+            </div>
+            <div class="form-group">
+              <label>Province</label>
+              <select id="custProvince">
+                <option>Sindh</option>
+                <option>Punjab</option>
+                <option>KPK</option>
+                <option>Balochistan</option>
+                <option>AJK</option>
+                <option>Gilgit-Baltistan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method *</label>
+            <div class="payment-options">
+              <label class="pay-opt"><input type="radio" name="payment" value="easypaisa" required /> EasyPaisa</label>
+              <label class="pay-opt"><input type="radio" name="payment" value="jazzcash" /> JazzCash</label>
+              <label class="pay-opt"><input type="radio" name="payment" value="bank" /> Bank Transfer</label>
+              <label class="pay-opt"><input type="radio" name="payment" value="cod" /> Cash on Delivery</label>
+            </div>
+          </div>
+
+          <div class="form-group" id="transactionField" style="display:none">
+            <label>Transaction ID / Screenshot Reference</label>
+            <input type="text" id="transactionId" placeholder="TXN12345" />
+          </div>
+
+          <div class="form-group">
+            <label>Selected Items</label>
+            <div class="order-cart-preview" id="orderCartPreview">
+              <p class="empty-cart-msg">No items added yet. <a href="#collection">Browse collection →</a></p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Special Instructions</label>
+            <textarea id="custNotes" placeholder="Gift wrapping, alternate contact, etc." rows="2"></textarea>
+          </div>
+
+          <div class="order-total-bar">
+            <span>Total</span>
+            <span class="order-total-amount" id="orderTotal">Rs. 0</span>
+          </div>
+
+          <button type="submit" class="btn-primary full-width">Confirm Order 🔥</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="testimonials-header">
+      <p class="section-eyebrow">Customer Love</p>
+      <h2>What they're <em>saying</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Amber Noir is absolutely divine. I get compliments every single day. Will never switch."</p>
+        <span class="reviewer">— Fatima S., Karachi</span>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ordered via EasyPaisa, delivered in 2 days. Packaging is premium, scent lasts 10+ hours."</p>
+        <span class="reviewer">— Hamza R., Lahore</span>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Royal Oud smells like luxury. Finally an affordable perfume that doesn't compromise on quality."</p>
+        <span class="reviewer">— Sana M., Hyderabad</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div>
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2>Contact <em>Fayah</em></h2>
+        <p>📍 Hyderabad, Sindh, Pakistan</p>
+        <p>📞 0324-2655564</p>
+        <p>📧 hello@fayahfragrances.pk</p>
+        <p>⏰ Mon–Sat, 10AM–8PM</p>
+        <div class="social-links">
+          <a href="#" class="social-btn">Facebook</a>
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">WhatsApp</a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <input type="text" placeholder="Your Name" required />
+        <input type="text" placeholder="Phone / Email" required />
+        <textarea placeholder="Your message..." rows="5" required></textarea>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-flame">🔥</span>
+        <span class="logo-text">Fayah Fragrances</span>
+        <p>Ignite your essence. Crafted in Pakistan.</p>
+      </div>
+      <div class="footer-links">
+        <strong>Quick Links</strong>
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#order">Order</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <strong>Policies</strong>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Return Policy</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-links">
+        <strong>Payment</strong>
+        <a href="#">EasyPaisa</a>
+        <a href="#">JazzCash</a>
+        <a href="#">Bank Transfer</a>
+        <a href="#">Cash on Delivery</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Fayah Fragrances. All rights reserved. Made with 🔥 in Pakistan.</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="cartModal" onclick="closeCart(event)">
+    <div class="cart-modal">
+      <div class="cart-header">
+        <h3>Your Cart 🛒</h3>
+        <button onclick="closeCartBtn()" class="close-btn">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-msg">Your cart is empty.</p>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">
+          <span>Total:</span>
+          <strong id="cartTotal">Rs. 0</strong>
+        </div>
+        <a href="#order" class="btn-primary full-width" onclick="closeCartBtn()">Proceed to Order</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="successModal">
+    <div class="success-modal">
+      <div class="success-icon">🔥</div>
+      <h2>Order Placed!</h2>
+      <p id="successMsg">Thank you! We'll confirm your order on WhatsApp shortly.</p>
+      <button class="btn-primary" onclick="closeSuccess()">Continue Shopping</button>
+    </div>
+  </div>
+
+<script>
+let PRODUCTS = [];
+let cart = JSON.parse(localStorage.getItem('fayah_cart') || '[]');
+let currentFilter = 'all';
+
+const API_BASE = '';
+
+async function fetchProducts() {
+  try {
+    const res = await fetch(`${API_BASE}/api/products`);
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || 'Failed to load products');
+    }
+    PRODUCTS = data.products;
+    renderProducts(currentFilter);
+  } catch (error) {
+    showToast('Unable to load products. Backend may be offline.', 'error');
+    console.error(error);
+    PRODUCTS = [];
+    document.getElementById('productsGrid').innerHTML = '<p style="color:#eee; text-align:center; grid-column:1/-1;">Unable to load product list.</p>';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  fetchProducts();
+  updateCartUI();
+  initEmberCanvas();
+  initScrollEffects();
+  initPaymentToggle();
+  updateOrderPreview();
+});
+
+function initEmberCanvas() {
+  const canvas = document.getElementById('emberCanvas');
+  const ctx = canvas.getContext('2d');
+  let embers = [];
+  let animFrame;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function createEmber() {
+    return {
+      x: Math.random() * canvas.width,
+      y: canvas.height + 10,
+      vx: (Math.random() - 0.5) * 1.2,
+      vy: -(Math.random() * 2 + 1),
+      radius: Math.random() * 3 + 1,
+      alpha: Math.random() * 0.7 + 0.3,
+      decay: Math.random() * 0.008 + 0.004,
+      hue: Math.random() > 0.5 ? 30 : 10,
+      saturation: 90 + Math.random() * 10
+    };
+  }
+
+  function drawEmber(e) {
+    ctx.beginPath();
+    const grd = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.radius * 2);
+    grd.addColorStop(0, `hsla(${e.hue}, ${e.saturation}%, 90%, ${e.alpha})`);
+    grd.addColorStop(0.5, `hsla(${e.hue}, ${e.saturation}%, 70%, ${e.alpha * 0.6})`);
+    grd.addColorStop(1, `hsla(${e.hue}, ${e.saturation}%, 50%, 0)`);
+    ctx.fillStyle = grd;
+    ctx.arc(e.x, e.y, e.radius * 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (embers.length < 80) embers.push(createEmber());
+    embers = embers.filter(e => e.alpha > 0.01);
+    embers.forEach(e => {
+      e.x += e.vx + Math.sin(Date.now() * 0.001 + e.y * 0.01) * 0.3;
+      e.y += e.vy;
+      e.alpha -= e.decay;
+      e.vy *= 0.999;
+      drawEmber(e);
+    });
+    animFrame = requestAnimationFrame(tick);
+  }
+
+  tick();
+}
+
+function initScrollEffects() {
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .testimonial-card, .stat, .about-text, .about-visual').forEach(el => {
+    observer.observe(el);
+  });
+}
+
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+  grid.innerHTML = filtered.map((p, i) => `
+    <div class="product-card" data-id="${p.id}" style="animation-delay: ${i * 0.08}s">
+      <div class="product-visual" style="background: ${p.gradient}">
+        <div class="product-bottle-wrap">
+          ${renderBottleSVG(p.accentColor)}
+        </div>
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        <div class="product-overlay">
+          <p class="product-notes-preview">
+            <span>Top: ${p.notes.top}</span>
+            <span>Heart: ${p.notes.heart}</span>
+            <span>Base: ${p.notes.base}</span>
+          </p>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-category">${p.category.toUpperCase()}</p>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-tagline">${p.tagline}</p>
+        <p class="product-size">⚗️ ${p.size} · ⏱ ${p.longevity}</p>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">Rs. ${p.price.toLocaleString()}</span>
+            <span class="product-original">Rs. ${p.originalPrice.toLocaleString()}</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(${p.id})">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.product-card').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 80);
+    });
+  }, 50);
+}
+
+function renderBottleSVG(accent) {
+  return `
+    <svg viewBox="0 0 80 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-bottle">
+      <rect x="31" y="5" width="18" height="10" rx="2" fill="${accent}" opacity="0.9"/>
+      <rect x="33" y="2" width="14" height="6" rx="2" fill="${accent}"/>
+      <path d="M28 15 Q25 25 23 40 L21 130 Q21 135 40 135 Q59 135 59 130 L57 40 Q55 25 52 15 Z" fill="rgba(255,255,255,0.08)" stroke="${accent}" stroke-width="0.8"/>
+      <path d="M28 15 Q25 25 23 40 L22 90 Q31 95 40 95 Q49 95 58 90 L57 40 Q55 25 52 15 Z" fill="${accent}" opacity="0.15"/>
+      <text x="40" y="108" text-anchor="middle" font-family="serif" font-size="5" fill="${accent}" opacity="0.8">FAYAH</text>
+    </svg>
+  `;
+}
+
+function filterProducts(category, btn) {
+  currentFilter = category;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(category);
+}
+
+function addToCart(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  const existing = cart.find(item => item.id === productId);
+  if (existing) existing.qty += 1;
+  else cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+  saveCart();
+  updateCartUI();
+  updateOrderPreview();
+  showToast(`${product.name} added to cart 🔥`);
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  saveCart();
+  updateCartUI();
+  updateOrderPreview();
+}
+
+function changeQty(productId, delta) {
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(productId);
+  else { saveCart(); updateCartUI(); updateOrderPreview(); }
+}
+
+function saveCart() {
+  localStorage.setItem('fayah_cart', JSON.stringify(cart));
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  document.getElementById('cartCount').textContent = count;
+  const cartItems = document.getElementById('cartItems');
+  const cartFooter = document.getElementById('cartFooter');
+  const cartTotal = document.getElementById('cartTotal');
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p class="empty-msg">Your cart is empty.</p>';
+    cartFooter.style.display = 'none';
+  } else {
+    cartItems.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <strong>${item.name}</strong>
+          <span>Rs. ${item.price.toLocaleString()} each</span>
+        </div>
+        <div class="cart-item-controls">
+          <button onclick="changeQty(${item.id}, -1)" class="qty-btn">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${item.id}, 1)" class="qty-btn">+</button>
+          <button onclick="removeFromCart(${item.id})" class="remove-btn">✕</button>
+        </div>
+        <span class="item-subtotal">Rs. ${(item.price * item.qty).toLocaleString()}</span>
+      </div>
+    `).join('');
+    cartFooter.style.display = 'block';
+    cartTotal.textContent = `Rs. ${total.toLocaleString()}`;
+  }
+}
+
+function updateOrderPreview() {
+  const preview = document.getElementById('orderCartPreview');
+  const totalEl = document.getElementById('orderTotal');
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  if (cart.length === 0) {
+    preview.innerHTML = '<p class="empty-cart-msg">No items added yet. <a href="#collection">Browse collection →</a></p>';
+    totalEl.textContent = 'Rs. 0';
+  } else {
+    preview.innerHTML = cart.map(item => `
+      <div class="order-item-row">
+        <span>${item.name} × ${item.qty}</span>
+        <span>Rs. ${(item.price * item.qty).toLocaleString()}</span>
+      </div>
+    `).join('');
+    totalEl.textContent = `Rs. ${total.toLocaleString()}`;
+  }
+}
+
+function openCart() {
+  document.getElementById('cartModal').classList.add('open');
+}
+
+function closeCart(e) {
+  if (e.target.id === 'cartModal') closeCartBtn();
+}
+
+function closeCartBtn() {
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+async function submitOrder(e) {
+  e.preventDefault();
+  if (cart.length === 0) {
+    showToast('Please add items to your cart first!', 'error');
+    return;
+  }
+
+  const name = document.getElementById('custName').value;
+  const phone = document.getElementById('custPhone').value;
+  const email = document.getElementById('custEmail').value;
+  const address = document.getElementById('custAddress').value;
+  const city = document.getElementById('custCity').value;
+  const province = document.getElementById('custProvince').value;
+  const payment = document.querySelector('input[name="payment"]:checked')?.value;
+  const txnId = document.getElementById('transactionId').value;
+  const notes = document.getElementById('custNotes').value;
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  const order = {
+    id: 'FF-' + Date.now(),
+    customer: { name, phone, email, address, city, province },
+    items: [...cart],
+    payment: { method: payment, transactionId: txnId },
+    total,
+    notes,
+    status: 'pending',
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    const response = await fetch(`${API_BASE}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order)
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'Order failed');
+    }
+
+    document.getElementById('successMsg').textContent = `Thank you ${name}! Order #${order.id} placed successfully.`;
+    document.getElementById('successModal').classList.add('open');
+
+    const itemsText = cart.map(i => `${i.name} ×${i.qty} = Rs.${(i.price*i.qty).toLocaleString()}`).join('%0A');
+    const waMsg = `🔥 *Fayah Fragrances Order*%0A%0A*Order ID:* ${order.id}%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${address}, ${city}, ${province}%0A%0A*Items:*%0A${itemsText}%0A%0A*Total:* Rs. ${total.toLocaleString()}%0A*Payment:* ${payment}${txnId ? '%0A*TXN ID:* ' + txnId : ''}%0A%0A*Notes:* ${notes || 'None'}`;
+
+    cart = [];
+    saveCart();
+    updateCartUI();
+    updateOrderPreview();
+
+    setTimeout(() => {
+      window.open(`https://wa.me/923242655564?text=${waMsg}`, '_blank');
+    }, 1200);
+  } catch (error) {
+    console.error(error);
+    showToast('Order submission failed. Please try again.', 'error');
+  }
+}
+
+function submitContact(e) {
+  e.preventDefault();
+  showToast('Message sent! We\'ll reply shortly. 🔥');
+  e.target.reset();
+}
+
+function initPaymentToggle() {
+  const radios = document.querySelectorAll('input[name="payment"]');
+  const txnField = document.getElementById('transactionField');
+  radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      const show = ['easypaisa', 'jazzcash', 'bank'].includes(radio.value);
+      txnField.style.display = show ? 'block' : 'none';
+    });
+  });
+}
+
+function showToast(msg, type = 'success') {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.classList.add('show'), 10);
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 400);
+  }, 3000);
+}
+
+function closeSuccess() {
+  document.getElementById('successModal').classList.remove('open');
+}
+
+function toggleMenu() {
+  document.querySelector('.nav-links').classList.toggle('open');
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+      document.querySelector('.nav-links').classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>
